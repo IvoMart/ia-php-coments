@@ -47,6 +47,16 @@ sql/schema.sql
 
 ### 4. Probar que la app funcione
 
+Si ya tenías la base creada antes de agregar las respuestas, ejecutá una sola vez
+`sql/add_replies.sql` en phpMyAdmin. Conserva los comentarios existentes.
+Las instalaciones nuevas usan directamente `sql/schema.sql`.
+
+Cada comentario tiene un botón **Responder** que abre un formulario con nombre y
+respuesta. Podés cancelarlo o publicar; las respuestas aparecen debajo del comentario,
+de la más antigua a la más reciente. Se admite un nivel de respuestas y el contador
+incluye comentarios y respuestas. Al eliminar un comentario mediante la API también
+se eliminan sus respuestas.
+
 Abrí `http://localhost/app-comentarios/index.html` en tu navegador.
 Deberías ver el formulario y la lista de comentarios con 3 ejemplos precargados.
 

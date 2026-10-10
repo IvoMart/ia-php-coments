@@ -37,7 +37,7 @@ switch ($method) {
 }
 
 function getComments($pdo) {
-    $stmt = $pdo->query("SELECT id, author, content, created_at FROM comments ORDER BY created_at DESC");
+    $stmt = $pdo->query("SELECT id, parent_id, author, content, created_at FROM comments ORDER BY created_at DESC, id DESC");
     $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
     echo json_encode(['success' => true, 'comments' => $comments]);
 }
@@ -45,7 +45,7 @@ function getComments($pdo) {
 function createComment($pdo) {
     $input = json_decode(file_get_contents('php://input'), true);
     
-    if (empty($input['author']) || empty($input['content'])) {
+    if (!is_array($input) || !isset($input['author'], $input['content']) || !is_string($input['author']) || !is_string($input['content']) || trim($input['author']) === '' || trim($input['content']) === '') {
         http_response_code(400);
         echo json_encode(['success' => false, 'error' => 'Nombre y contenido son requeridos']);
         return;
@@ -60,8 +60,25 @@ function createComment($pdo) {
         return;
     }
     
-    $stmt = $pdo->prepare("INSERT INTO comments (author, content, created_at) VALUES (?, ?, NOW())");
-    $stmt->execute([$author, $content]);
+    $parentId = $input['parent_id'] ?? null;
+    if ($parentId !== null) {
+        if (filter_var($parentId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Comentario original inválido']);
+            return;
+        }
+        $stmt = $pdo->prepare("SELECT id, parent_id FROM comments WHERE id = ?");
+        $stmt->execute([$parentId]);
+        $parent = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$parent || $parent['parent_id'] !== null) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'El comentario original no existe o es una respuesta']);
+            return;
+        }
+    }
+
+    $stmt = $pdo->prepare("INSERT INTO comments (author, content, parent_id, created_at) VALUES (?, ?, ?, NOW())");
+    $stmt->execute([$author, $content, $parentId]);
     
     echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
 }
