@@ -27,7 +27,7 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 
 - Identificador único: id 
 - Autor: *author* - nombre visible, no es un usuario del sistema
-- Contenido: *comment* - texto obligatorio de entre 3 a 500 caracteres
+- Contenido: *comment* - texto obligatorio de entre 3 a 250 caracteres
 - Fecha de creacion: *fechaCreacion* - fecha y hora 
 
 ### Respuesta 
@@ -35,14 +35,14 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 - Identificador único: *id* 
 - Comentario vinculao, *comentarioPadre*: id del comentario al que responde
 - Autor: *author* - nombre visible, no es un usuario del sistema
-- Contenido: *comment* - texto obligatorio de entre 3 a 500 caracteres
+- Contenido: *comment* - texto obligatorio de entre 3 a 250 caracteres
 - Fecha de creacion: *fechaCreacion* - fecha y hora 
 
 ---
 
 ## 4. Reglas de negocio
 
-- **RN-001** El contenido de un comentario o respuesta nunca supera los 500 caracteres. 
+- **RN-001** El contenido de un comentario o respuesta nunca supera los 250 caracteres. 
 - **RN-002** No se guardan comentarios ni respuestas que sean solo espacios. 
 - **RN-003** Todo comentario registra su nombre de autor y su fecha de creación. 
 - **RN-004** Las respuestas solo pueden tener un nivel de profundidad (no se responde a una respuesta). 
@@ -58,8 +58,8 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 **Estado de implementación:** PENDIENTE
 
 **Criterios de aceptación**
-- **CA-1**. Dado que el campo está visible y el texto tiene 3 a 500 caracteres, cuando envío el formulario, entonces el comentario se guarda y se mostrará en el listado con autor y fecha. 
-- **CA-2**. Dado que el texto supera los 500 caracteres, cuando envío, entonces se muestra el mensaje "El comentario no puede superar los 500 caracteres". 
+- **CA-1**. Dado que el campo está visible y el texto tiene 3 a 250 caracteres, cuando envío el formulario, entonces el comentario se guarda y se mostrará en el listado con autor y fecha. 
+- **CA-2**. Dado que el texto supera los 250 caracteres, cuando envío, entonces se muestra el mensaje "El comentario no puede superar los 250 caracteres". 
 - **CA-3**. Dado que el texto esta vacío o es solo espacios, cuando envío, entonces el sistema lo informa y no guarda nada. 
 
 ### F-COM-002: Listar comentarios 
