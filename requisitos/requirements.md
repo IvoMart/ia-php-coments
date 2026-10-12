@@ -102,3 +102,44 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
  - rich text, 
  - paginación, 
  - roles.
+
+---
+
+## 7. Pendientes
+
+Los siguientes puntos constituyen trabajo pendiente o propuestas; no representan funcionalidades ya implementadas. Prioridad alta: necesaria para cumplir v1. Prioridad media: mejora de calidad de v1. Las propuestas futuras requieren revisar el alcance de la sección 6 antes de implementarlas.
+
+### 7.1. Correcciones necesarias para cumplir v1 — prioridad alta
+
+- [ ] **P-001 — Validar entre 3 y 250 caracteres.** Aplicar el mismo rango a comentarios y respuestas tanto en la API como en los formularios. La API debe rechazar textos fuera del rango aunque se envíen sin usar la interfaz. Actualmente acepta textos de 1, 2 y 251 caracteres. Referencias: RN-001, entidades del dominio, F-COM-001 y F-RES-001.
+- [ ] **P-002 — Definir cómo se cuentan los caracteres.** Contar el contenido después de quitar espacios de los extremos y usar una política Unicode consistente en PHP y JavaScript. Sustituir el conteo actual de bytes (`strlen`) por el mecanismo acordado y documentar cómo se consideran emojis y caracteres combinados. Verificar textos con tildes, ñ y emojis en ambos formularios.
+- [ ] **P-003 — Unificar las validaciones y mensajes.** Para comentarios mayores a 250 caracteres, mostrar exactamente "El comentario no puede superar los 250 caracteres". Definir mensajes equivalentes para respuestas, contenido menor a 3 caracteres y campos obligatorios; mostrarlos junto al formulario correspondiente sin borrar lo escrito. Referencias: F-COM-001/CA-2 y CA-3; F-RES-001/CA-2.
+- [ ] **P-004 — Corregir el estado vacío.** Cuando no existan comentarios, mostrar exactamente "Aún no hay comentarios". Verificarlo con datos simulados o una base de pruebas, sin borrar comentarios reales. Referencia: F-COM-002/CA-2.
+- [ ] **P-005 — Comprobar el flujo completo en navegador.** Verificar abrir y cancelar el formulario de respuesta, publicar, mostrar la respuesta debajo del padre y conservarla al recargar. Comprobar autor y fecha, orden descendente de comentarios y ausencia de un botón para responder a una respuesta. Referencias: RN-003, RN-004 y F-RES-001/CA-1.
+- [ ] **P-006 — Actualizar los estados de implementación.** Reemplazar "PENDIENTE" por el estado real de cada feature solo después de verificar todos sus criterios de aceptación. Registrar fecha, pruebas realizadas y limitaciones conocidas.
+
+### 7.2. Mejoras funcionales propuestas para v1 — prioridad media
+
+- [ ] **P-007 — Contador de caracteres.** Mostrar la cantidad utilizada sobre 250 en ambos formularios, con indicación accesible de errores. Mantener una validación explícita para contenido pegado o enviado directamente a la API.
+- [ ] **P-008 — Prevenir envíos repetidos.** Deshabilitar el botón de publicación mientras se procesa cada solicitud y mostrar un estado de envío. Restaurarlo ante errores y conservar el texto para reintentar. El formulario principal todavía no bloquea envíos repetidos.
+- [ ] **P-009 — Separar errores de publicación y de actualización.** Si se guarda un aporte pero falla la recarga del listado, informar que la publicación se guardó y ofrecer reintentar la carga. Evitar mensajes que induzcan a publicar nuevamente el mismo contenido.
+- [ ] **P-010 — Mejorar accesibilidad y uso móvil.** Comprobar navegación por teclado, foco al abrir y cerrar respuestas, anuncios de éxito y error, contraste y formularios en pantallas pequeñas. Mantener etiquetas asociadas a sus campos.
+- [ ] **P-011 — Precisar el comportamiento del listado.** Documentar si el contador incluye respuestas y confirmar el orden de estas dentro de cada comentario. Mantener un desempate estable para comentarios creados en el mismo segundo.
+
+### 7.3. Mejoras técnicas propuestas — prioridad media
+
+- [ ] **P-012 — Pruebas de aceptación reproducibles.** Cubrir comentarios y respuestas de 0, 1, 2, 3, 250 y 251 caracteres; espacios; Unicode; autor ausente; padre inexistente; respuesta a respuesta; listado vacío y orden. Usar una base aislada o datos simulados y limpiar únicamente los registros de prueba.
+- [ ] **P-013 — Respuestas de error consistentes en la API.** Manejar JSON inválido, tipos incorrectos y errores de consulta con códigos HTTP adecuados y JSON válido. Registrar los detalles técnicos en el servidor sin enviarlos al navegador.
+- [ ] **P-014 — Centralizar límites y reglas.** Evitar valores distintos entre API y formularios. Definir también el límite del autor, el tratamiento de espacios y los nombres utilizados en el contrato de la API (`content`, `created_at`, `parent_id`) frente a los términos del documento.
+- [ ] **P-015 — Hacer eficiente la agrupación de respuestas.** Agruparlas por `parent_id` una sola vez al renderizar, evitando recorrer la lista completa por cada comentario. Mantener el orden y la relación con el padre.
+- [ ] **P-016 — Revisar instalación y migraciones.** Documentar instalación nueva y actualización de una base existente; evitar cargas accidentales repetidas de datos de ejemplo. Verificar la clave foránea, los índices y la conservación de comentarios durante la migración.
+- [ ] **P-017 — Alinear el endpoint de borrado con el alcance.** Revisar el `DELETE` actualmente disponible, ya que el borrado está fuera de v1. Definir si debe retirarse o deshabilitarse; no incorporarlo a la interfaz como parte de esta versión.
+- [ ] **P-018 — Documentar ejecución local y fechas.** Explicar cómo obtener la URL y el puerto configurados en WAMP, y cómo actualizar recursos estáticos tras cambios. Definir la zona horaria y el formato de fecha intercambiado por la API para evitar diferencias entre PHP, MySQL y navegador.
+
+### 7.4. Ideas para versiones futuras — fuera del alcance de v1
+
+- [ ] **P-019 — Conversaciones por artículo.** Si se incorporan varios artículos, añadir su identificador a los comentarios, filtrar el listado y asegurar que las respuestas pertenezcan al mismo artículo que su padre. Definir primero el modelo de artículos y sus criterios de aceptación.
+- [ ] **P-020 — Paginación o carga incremental.** Definir el tamaño de página y cómo cargar respuestas sin separarlas visualmente de su comentario padre.
+- [ ] **P-021 — Moderación y control de abuso.** Evaluar reportes, límites de frecuencia y revisión de contenido antes de una eventual publicación fuera del entorno educativo local.
+- [ ] **P-022 — Identidad, edición y borrado.** Diseñar autenticación y permisos antes de permitir que una persona modifique o elimine aportes. Definir qué ocurre con las respuestas cuando se elimina su comentario padre.
+- [ ] **P-023 — Reacciones.** Evaluar likes u otras reacciones solo después de definir su propósito, reglas de conteo y prevención de duplicados.
