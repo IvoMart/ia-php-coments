@@ -46,6 +46,7 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 - **RN-002** No se guardan comentarios ni respuestas que sean solo espacios. 
 - **RN-003** Todo comentario registra su nombre de autor y su fecha de creación. 
 - **RN-004** Las respuestas solo pueden tener un nivel de profundidad (no se responde a una respuesta). 
+- **RN-005** Solo un moderador puede borrar un comentario. La verificación del rol no se implementa en v1; su resolución queda para Semana 4, según `architect.md`. Hasta entonces, el borrado permanece deshabilitado.
 
 ---
 
@@ -84,6 +85,18 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 - **CA-1**. Dado que existe un comentario padre, cuando envío una respuesta con texto válido, entonces se guarda y se muestra debajo de su comentario padre. 
 - **CA-2**. Dado que el texto supera el máximo o está vacío, cuando envío, entonces se rechaza con el mensaje correspondiente. 
 
+### F-MOD-001: Borrar un comentario ofensivo
+
+**Historia de usuario:** Como moderador, quiero borrar un comentario ofensivo, para mantener una conversación respetuosa.
+
+**Estado de implementación:** PENDIENTE — el borrado queda deshabilitado hasta implementar la verificación del rol en Semana 4.
+
+**Criterios de aceptación**
+- **CA-1**. Dado que quien solicita el borrado tiene el rol de moderador verificado, cuando borra un comentario, entonces el comentario deja de aparecer en el listado.
+- **CA-2**. Dado que quien solicita el borrado no tiene el rol de moderador, cuando intenta borrar un comentario, entonces la solicitud se rechaza y el comentario permanece.
+- **CA-3**. Dado que se borra un comentario que tiene respuestas, cuando finaliza el borrado, entonces también se eliminan sus respuestas asociadas.
+- **CA-4**. Mientras no exista verificación del rol, cuando se solicita un borrado, entonces la API lo rechaza y no elimina ningún dato.
+
 ---
 
 ## 6. Alcance 
@@ -91,17 +104,18 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 ### DENTRO del alcance (v1): 
  - comentarios, 
  - respuestas de 1 nivel, 
- - listado. 
+ - listado,
+ - borrado de comentarios ofensivos por moderadores, una vez habilitada la verificación del rol.
 
 ### FUERA del alcance (futuro): 
  - autenticación, 
- - edición/borrado, 
- - moderación, 
+ - edición,
+ - verificación del rol moderador (se resuelve en Semana 4; ver `architect.md`),
  - likes, 
  - reacciones, 
  - rich text, 
  - paginación, 
- - roles.
+ - otras capacidades de roles fuera de RN-005.
 
 ---
 
@@ -133,13 +147,13 @@ Los siguientes puntos constituyen trabajo pendiente o propuestas; no representan
 - [ ] **P-014 — Centralizar límites y reglas.** Evitar valores distintos entre API y formularios. Definir también el límite del autor, el tratamiento de espacios y los nombres utilizados en el contrato de la API (`content`, `created_at`, `parent_id`) frente a los términos del documento.
 - [ ] **P-015 — Hacer eficiente la agrupación de respuestas.** Agruparlas por `parent_id` una sola vez al renderizar, evitando recorrer la lista completa por cada comentario. Mantener el orden y la relación con el padre.
 - [ ] **P-016 — Revisar instalación y migraciones.** Documentar instalación nueva y actualización de una base existente; evitar cargas accidentales repetidas de datos de ejemplo. Verificar la clave foránea, los índices y la conservación de comentarios durante la migración.
-- [ ] **P-017 — Alinear el endpoint de borrado con el alcance.** Revisar el `DELETE` actualmente disponible, ya que el borrado está fuera de v1. Definir si debe retirarse o deshabilitarse; no incorporarlo a la interfaz como parte de esta versión.
+- [x] **P-017 — Alinear el endpoint de borrado con el alcance.** El `DELETE` queda deshabilitado hasta que se implemente la verificación del rol moderador en Semana 4; no se incorpora un control de borrado a la interfaz en v1.
 - [ ] **P-018 — Documentar ejecución local y fechas.** Explicar cómo obtener la URL y el puerto configurados en WAMP, y cómo actualizar recursos estáticos tras cambios. Definir la zona horaria y el formato de fecha intercambiado por la API para evitar diferencias entre PHP, MySQL y navegador.
 
 ### 7.4. Ideas para versiones futuras — fuera del alcance de v1
 
 - [ ] **P-019 — Conversaciones por artículo.** Si se incorporan varios artículos, añadir su identificador a los comentarios, filtrar el listado y asegurar que las respuestas pertenezcan al mismo artículo que su padre. Definir primero el modelo de artículos y sus criterios de aceptación.
 - [ ] **P-020 — Paginación o carga incremental.** Definir el tamaño de página y cómo cargar respuestas sin separarlas visualmente de su comentario padre.
-- [ ] **P-021 — Moderación y control de abuso.** Evaluar reportes, límites de frecuencia y revisión de contenido antes de una eventual publicación fuera del entorno educativo local.
-- [ ] **P-022 — Identidad, edición y borrado.** Diseñar autenticación y permisos antes de permitir que una persona modifique o elimine aportes. Definir qué ocurre con las respuestas cuando se elimina su comentario padre.
+- [ ] **P-021 — Otras capacidades de moderación y control de abuso.** Evaluar reportes, límites de frecuencia y revisión de contenido antes de una eventual publicación fuera del entorno educativo local. El borrado por moderadores se especifica en F-MOD-001.
+- [ ] **P-022 — Identidad y edición.** Diseñar autenticación y permisos antes de permitir que una persona modifique sus aportes. F-MOD-001 define el borrado por moderadores y su verificación en Semana 4; al borrar un comentario también se eliminan sus respuestas.
 - [ ] **P-023 — Reacciones.** Evaluar likes u otras reacciones solo después de definir su propósito, reglas de conteo y prevención de duplicados.

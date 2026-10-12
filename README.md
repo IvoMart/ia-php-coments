@@ -54,8 +54,8 @@ Las instalaciones nuevas usan directamente `sql/schema.sql`.
 Cada comentario tiene un botón **Responder** que abre un formulario con nombre y
 respuesta. Podés cancelarlo o publicar; las respuestas aparecen debajo del comentario,
 de la más antigua a la más reciente. Se admite un nivel de respuestas y el contador
-incluye comentarios y respuestas. Al eliminar un comentario mediante la API también
-se eliminan sus respuestas.
+incluye comentarios y respuestas. El borrado de comentarios queda deshabilitado hasta
+que se implemente la verificación del rol moderador en Semana 4 (ver `architect.md`).
 
 Abrí `http://localhost/app-comentarios/index.html` en tu navegador.
 Deberías ver el formulario y la lista de comentarios con 3 ejemplos precargados.

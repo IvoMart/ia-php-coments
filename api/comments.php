@@ -1,12 +1,19 @@
 <?php
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, DELETE');
+header('Access-Control-Allow-Methods: GET, POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once __DIR__ . '/../config.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+if (!in_array($method, ['GET', 'POST'], true)) {
+    http_response_code(405);
+    header('Allow: GET, POST');
+    echo json_encode(['success' => false, 'error' => 'Método no permitido']);
+    exit;
+}
 
 try {
     $pdo = new PDO(
@@ -28,12 +35,6 @@ switch ($method) {
     case 'POST':
         createComment($pdo);
         break;
-    case 'DELETE':
-        deleteComment($pdo);
-        break;
-    default:
-        http_response_code(405);
-        echo json_encode(['success' => false, 'error' => 'Método no permitido']);
 }
 
 function getComments($pdo) {
@@ -81,19 +82,4 @@ function createComment($pdo) {
     $stmt->execute([$author, $content, $parentId]);
     
     echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()]);
-}
-
-function deleteComment($pdo) {
-    $id = $_GET['id'] ?? null;
-    
-    if (!$id || !is_numeric($id)) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'ID inválido']);
-        return;
-    }
-    
-    $stmt = $pdo->prepare("DELETE FROM comments WHERE id = ?");
-    $stmt->execute([$id]);
-    
-    echo json_encode(['success' => true]);
 }
