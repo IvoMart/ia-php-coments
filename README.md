@@ -82,7 +82,7 @@ app-comentarios/
 ├── index.html          → página principal (formulario + lista)
 ├── config.php          → credenciales de la base de datos
 ├── api/
-│   └── comments.php    → API REST de comentarios (GET/POST/DELETE)
+│   └── comments.php    → API REST de comentarios (GET/POST; DELETE deshabilitado)
 ├── css/
 │   └── style.css       → estilos nativos, variables CSS
 ├── js/
