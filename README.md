@@ -34,13 +34,10 @@ a la izquierda (`api/`, `css/`, `js/`, `sql/`).
 
 ### 3. Preparar la base de datos (solo la primera vez)
 
-La app necesitá una base MySQL. Abrí XAMPP (o tu servidor), iniciá **Apache y MySQL**, y desde
-`http://localhost/phpmyadmin/` ejecutá el script:
-
-```sql
--- abrí este archivo y ejecutalo en phpMyAdmin
-sql/schema.sql
-```
+La app necesitá una base MySQL. Abrí XAMPP (o tu servidor), iniciá **Apache y MySQL**,
+y desde `http://localhost/phpmyadmin/` ejecutá `sql/schema.sql` para crear la base
+de datos y la tabla. Para cargar los tres comentarios de ejemplo, ejecutá después
+`sql/seed.sql`.
 
 > Usa usuario `root` sin contraseña por defecto. Si tu configuración es distinta,
 > actualizá los valores en `config.php`.
@@ -49,7 +46,7 @@ sql/schema.sql
 
 Si ya tenías la base creada antes de agregar las respuestas, ejecutá una sola vez
 `sql/add_replies.sql` en phpMyAdmin. Conserva los comentarios existentes.
-Las instalaciones nuevas usan directamente `sql/schema.sql`.
+En una instalación nueva, ejecutá `sql/schema.sql` y luego `sql/seed.sql`.
 
 Cada comentario tiene un botón **Responder** que abre un formulario con nombre y
 respuesta. Podés cancelarlo o publicar; las respuestas aparecen debajo del comentario,
@@ -82,13 +79,17 @@ app-comentarios/
 ├── index.html          → página principal (formulario + lista)
 ├── config.php          → credenciales de la base de datos
 ├── api/
-│   └── comments.php    → API REST de comentarios (GET/POST; DELETE deshabilitado)
+│   ├── comments.php    → API REST actual (GET/POST; DELETE deshabilitado)
+│   └── comments/
+│       ├── create.php  → stub vacío para el módulo de creación
+│       └── list.php    → stub vacío para el módulo de listado
 ├── css/
 │   └── style.css       → estilos nativos, variables CSS
 ├── js/
 │   └── app.js          → lógica de frontend (fetch + render)
 └── sql/
-    └── schema.sql      → crear BD, tabla e insertar datos de ejemplo
+    ├── schema.sql      → crear la base y la tabla (DDL)
+    └── seed.sql        → insertar datos de ejemplo
 ```
 
 ---
