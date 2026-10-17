@@ -72,7 +72,8 @@ Funciona 100% en el navegador del alumno, sobre PHP y MySQL locales (WAMPP).
 **Criterios de aceptación**
 
 - **CA-1**. Dado que existen comentarios, cuando abro el artículo, entonces se muestran ordenados de más nuevo a más viejo. 
-- **CA-2**. Dado que no existen comentarios, cuando abro el artículo, entonces se muestra el mensaje "Aún no hay comentarios". 
+- **CA-2**: Dado que la página tiene más de 10 comentarios, cuando se carga, entonces se muestran los 10 más recientes y existe un control "Ver más" que carga los siguientes 10.
+- **CA-3**. Dado que no existen comentarios, cuando abro el artículo, entonces se muestra el mensaje "Aún no hay comentarios". 
 
 
 ### F-RES-001: Responder a un comentario 
