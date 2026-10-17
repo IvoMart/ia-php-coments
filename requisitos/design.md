@@ -24,7 +24,7 @@ una interfaz consume una API que valida y persiste comentarios en una base de da
 
 ### Estado actual: v1 / Semana 3
 
-- **D-04 (RN-005, F-MOD-001/CA-4, P-017):** el borrado permanece deshabilitado hasta implementar la verificación confiable del rol moderador en el servidor, según `../architect.md`. Un autor, rol o identidad enviado por el cliente no constituye autorización.
+- **D-04 (RN-005, F-MOD-001/CA-4, P-017):** el borrado permanece deshabilitado hasta implementar la verificación confiable del rol moderador en el servidor, según `architect.md`. Un autor, rol o identidad enviado por el cliente no constituye autorización.
 - **Contrato actual:** `DELETE api/comments.php` devuelve HTTP **405**, cabecera `Allow: GET, POST` y JSON `{"success":false,"error":"Método no permitido"}`. El rechazo ocurre antes de conectar a MySQL, consultar el identificador o modificar datos, independientemente del cuerpo o parámetros enviados. CORS anuncia únicamente GET y POST; la protección efectiva es la validación del método en PHP.
 - **Sitio:** no muestra controles de borrado ni envía solicitudes DELETE para comentarios o respuestas. Ocultar controles no sustituye la autorización en la API.
 
