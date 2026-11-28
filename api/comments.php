@@ -53,9 +53,25 @@ function createComment($pdo) {
     }
     
     $author = trim($input['author']);
-    $content = trim($input['content']);
-    
-    if (strlen($author) > 100 || strlen($content) > 1000) {
+    $content = preg_replace('/^\s+|\s+$/u', '', $input['content']);
+    $contentLength = mb_strlen($content, 'UTF-8');
+
+    if ($contentLength < 3) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'El contenido debe tener al menos 3 caracteres']);
+        return;
+    }
+
+    if ($contentLength > 250) {
+        http_response_code(400);
+        $error = isset($input['parent_id'])
+            ? 'La respuesta no puede superar los 250 caracteres'
+            : 'El comentario no puede superar los 250 caracteres';
+        echo json_encode(['success' => false, 'error' => $error]);
+        return;
+    }
+
+    if (strlen($author) > 100) {
         http_response_code(400);
         echo json_encode(['success' => false, 'error' => 'Datos exceden el límite permitido']);
         return;

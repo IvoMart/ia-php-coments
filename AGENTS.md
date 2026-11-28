@@ -29,3 +29,10 @@ Aplicá estas reglas al trabajar en el repositorio. Cada regla indica su origen.
 ### `sql/**`
 
 - Conservá la relación de las respuestas con su comentario padre y limitá la profundidad a un nivel; no modeles respuestas a respuestas. **Origen:** `requisitos/requirements.md`, RN-004 y entidades del dominio; `requisitos/design.md`, “Arquitectura general”.
+
+## 3. Uso de MCP y memoria
+
+- Para inspeccionar MySQL por MCP, usá una cuenta de solo lectura acotada a la tabla de comentarios y mantené las credenciales en el entorno del host. Cualquier cambio de esquema requiere revisión humana y una cuenta separada.
+- En Engram, usá el proyecto `app-comentarios`. Al iniciar, buscá memorias relacionadas y contrastalas con la especificación vigente.
+- Registrá decisiones de diseño con qué, por qué y dónde. Al resolver un defecto, registrá la causa, el lugar y la verificación. Al cerrar una sesión, guardá lo hecho, lo pendiente y el siguiente paso.
+- Excluí credenciales, secretos y datos personales de la memoria. Si una memoria contradice la especificación, avisá y proponé corregirla. Si Engram no está disponible, informá el estado y consultá los artefactos versionados.
