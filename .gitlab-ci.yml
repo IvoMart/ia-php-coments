@@ -39,7 +39,7 @@ semgrep:
 gitleaks:
   stage: security
   image:
-    name: gitleaks/gitleaks:latest
+    name: zricethezav/gitleaks:latest
     entrypoint: [""]
   script:
     - gitleaks git . --redact
