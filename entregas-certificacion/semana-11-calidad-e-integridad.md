@@ -24,31 +24,42 @@ Gitleaks en pipelines de Merge Request y en la rama predeterminada. El archivo
 raíz `CODEOWNERS` asigna a `@IvoMart` la revisión de la configuración de CI/CD;
 `.github/CODEOWNERS` conserva la regla específica para GitHub.
 
+## Estado remoto verificado
+
+- **GitHub `main`:** protegido. Requiere Pull Request, una aprobación y los
+  checks `quality`, `CodeQL (JavaScript)`, `Semgrep (PHP)`, `Dependency Review`
+  y `Gitleaks`. Las alertas de vulnerabilidades están habilitadas para que
+  Dependency Review pueda ejecutarse.
+- **GitHub PR #6:** los checks de calidad y seguridad pasaron. El PR queda
+  bloqueado hasta una aprobación independiente.
+- **GitLab `main`:** protegido, sin push directo. El merge requiere que pase el
+  pipeline.
+- **GitLab MR !1:** los cuatro jobs pasaron. El job de Gitleaks se corrigió en
+  `f313dfa` al usar la imagen publicada `zricethezav/gitleaks`.
+- **Aprobación en GitLab:** no está configurada. `@IvoMart` es el único miembro
+  actual del proyecto; hace falta incorporar otra persona revisora y confirmar
+  que el plan del proyecto permita exigir aprobaciones.
+
 Actualmente no hay `composer.json`, `package.json` ni archivos lock de
 dependencias de la aplicación; por eso no se inventó ni agregó una biblioteca
 de runtime para habilitar una auditoría de paquetes.
 
-## Configuración requerida en GitHub
+## Configuración pendiente
 
-La configuración del repositorio no se puede versionar junto a los workflows:
+- Añadir a otra persona con permiso de revisión en GitHub para poder aprobar
+  PRs; GitHub `main` ya exige una aprobación independiente.
+- Incorporar una persona revisora en GitLab y habilitar una aprobación
+  obligatoria si el plan del proyecto lo permite. GitLab `main` ya bloquea push
+  directo y exige pipeline verde para merge.
+- Cuando se defina un hosting y una persona revisora de despliegue, crear el
+  Environment `production` en GitHub con ramas permitidas y aprobación
+  obligatoria.
+- Mantener el repositorio público si se quieren usar sin costo las funciones
+  de seguridad de GitHub mencionadas en la clase; revisar su disponibilidad
+  actual en GitHub Docs.
 
-1. En **Settings → Rules → Rulesets** (o protección de ramas), proteger `main`,
-   exigir Pull Request y al menos una aprobación de otra persona.
-2. Marcar como obligatorios los checks de calidad y seguridad que aparecen en
-   el primer Pull Request: los jobs `quality`, `CodeQL (JavaScript)`,
-   `Semgrep (PHP)`, `Dependency Review` y `Gitleaks`.
-3. En **Settings → Environments**, crear `production`, restringir las ramas de
-   despliegue a `main` y configurar revisores obligatorios antes de entregar
-   cambios a producción.
-4. Mantener el repositorio público si se quieren usar sin costo las funciones
-   de seguridad de GitHub mencionadas en la clase; revisar la disponibilidad
-   actual de cada función en GitHub Docs.
-5. En GitLab, proteger la rama predeterminada, exigir que pase el pipeline para
-   fusionar y configurar la aprobación por Code Owners si el plan del proyecto
-   ofrece esa regla.
-
-`.github/CODEOWNERS` y `CODEOWNERS` asignan revisiones a `@IvoMart`. Los
-archivos de pipeline no contienen secretos.
+`.github/CODEOWNERS` y `CODEOWNERS` asignan revisiones de la configuración a
+`@IvoMart`. Los archivos de pipeline no contienen secretos.
 
 ## Límite actual de CD
 
